@@ -5,6 +5,11 @@
   "version": "0.0.1",
   "publisher": "miragedev21-rgb",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/miragedev21-rgb/vscode-vencord-presence.git"
+  },
+  "icon": "assets/extension-icon.png",
   "engines": {
     "vscode": "^1.90.0"
   },
