@@ -1,0 +1,67 @@
+{
+  "name": "vscode-vencord-presence",
+  "displayName": "VS Code Vencord Presence",
+  "description": "Reliable Discord Rich Presence through a local Vencord companion plugin.",
+  "version": "0.0.1",
+  "publisher": "miragedev21-rgb",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscodeVencordPresence.showStatus",
+        "title": "Vencord Presence: Show Connection Status"
+      }
+    ],
+    "configuration": {
+      "title": "VS Code Vencord Presence",
+      "properties": {
+        "vscodeVencordPresence.port": {
+          "type": "number",
+          "default": 43821,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Loopback WebSocket port used to communicate with the Vencord plugin."
+        },
+        "vscodeVencordPresence.sendFileName": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow the filename of the active editor to be sent to the local Vencord plugin."
+        },
+        "vscodeVencordPresence.sendWorkspace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow the current workspace or project name to be sent to the local Vencord plugin."
+        },
+        "vscodeVencordPresence.sendLanguage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow the active editor language to be sent to the local Vencord plugin."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@types/ws": "^8.5.12",
+    "typescript": "^5.9.3"
+  }
+}
